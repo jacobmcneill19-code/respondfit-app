@@ -213,7 +213,8 @@
         clearTimeout(timer);
         if (e && e.code === 'cancelled') throw e;
         var m = String((e && (e.code || '') + ' ' + (e && e.message || '')).toLowerCase());
-        if (/429|quota|rate|exhaust/.test(m)) throw aiErr('rate_limited');
+        if (/billing|outstanding balance/.test(m)) throw aiErr('unavailable');
+        if (/\b429\b|quota|rate limit|resource.?exhaust|too many requests/.test(m)) throw aiErr('rate_limited');
         if (/403|permission|not enabled|has not been used|api key|app.?check|unauth/.test(m)) throw aiErr('not_granted');
         throw aiErr('failed');
       });
